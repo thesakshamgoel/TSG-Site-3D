@@ -264,7 +264,7 @@ export default function App() {
           </Suspense>
         ) : (
           <ConsolePin
-            pin={data.profile.consolePin || 'saksham26'}
+            pin={null}
             email={data.profile.consoleEmail || data.profile.email}
             onOk={() => {
               setPassAuthed(true)
