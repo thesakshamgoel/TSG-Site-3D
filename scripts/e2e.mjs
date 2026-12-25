@@ -129,7 +129,8 @@ const dcField = (placeholder) => `.dc__form input[placeholder="${placeholder}"]`
 // The console is owner-gated: Ctrl+Shift+K shows a passcode modal, and only
 // the correct passcode reveals the panel. Auth is remembered in sessionStorage
 // for the session, so only the first open needs the passcode.
-const CONSOLE_PASSCODE = 'Hellomy@10.@'
+// never stored in the repo: pass it in when running the tests
+const CONSOLE_PASSCODE = process.env.CONSOLE_PASSCODE || ''
 const CONSOLE_EMAIL = 'thesakshamgoel@gmail.com'
 async function openConsole() {
   await page.keyboard.down('Control')
