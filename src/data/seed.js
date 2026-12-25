@@ -52,7 +52,6 @@ const yt = (id, title, subcategory, extra = {}) => ({
   mediaType: 'video',
   youtubeId: id,
   title,
-  role: 'DoP · Editor · DI Artist',
   ...extra,
 })
 const vm = (id, title, subcategory, extra = {}) => ({
@@ -63,7 +62,6 @@ const vm = (id, title, subcategory, extra = {}) => ({
   provider: 'vimeo',
   vimeoId: id,
   title,
-  role: 'DoP · Editor · DI Artist',
   ...extra,
 })
 
@@ -71,66 +69,66 @@ export const PROJECTS = [
   // ── 01 · FILM / VIDEO PRODUCTION ─────────────────────────────────────────
   // featured piece — award-winning short film
   yt('zZ2kurHSgzI', 'Supaari', 'narrative', {
+    role: 'DoP · Editor · DI · VFX · Motion graphics · DIT',
     featured: true,
     award: true,
-    role: 'DoP · Editor · DI Artist',
     tags: ['Short Film', 'Action'],
   }),
   yt('SKeM6ncjq2I', 'Charm of Cinematography', 'commercial', {
-    role: 'Director · DoP · Editor · DI Artist',
+    role: 'Director · DoP · Editor · DI · VFX',
     tags: ['Visual Experience'],
   }),
 
   // Short films (narrative)
-  yt('iRlNM-tP0UA', 'Question Mark', 'narrative', { highlight: true, award: true, tags: ['Short Film'] }),
-  yt('eiPDl-pBDK0', 'Anjaan', 'narrative', { award: true, tags: ['Short Film'] }),
-  yt('aZyUnre6P-c', 'Paywat', 'narrative', { tags: ['Short Film'] }),
-  yt('P00wFoAXCxk', 'Good News', 'narrative', { tags: ['Short Film'] }),
-  yt('LyqcqK9bVA4', 'For These Are Your Sins', 'narrative', { tags: ['Short Film'] }),
-  yt('_HE3d1wNVfA', 'Bahr', 'narrative', { award: true, tags: ['Short Film'] }),
-  yt('Tgdba-p4lRo', 'Saanp Seedi', 'narrative', { tags: ['Short Film'] }),
-  yt('rQFBpsqHCCM', 'Bekarar Karke Hume', 'narrative', { award: true, tags: ['Short Film'] }),
-  yt('APuvw-bEZmU', 'Last Breath', 'narrative', { tags: ['Horror'] }),
-  yt('orAXrJdr4jc', 'Parwah', 'narrative', { tags: ['Short Film'] }),
-  yt('R78E534xcRg', 'Pados', 'narrative', { tags: ['Short Film'] }),
-  yt('2mjchRGZ21w', 'Jo Guzar Gaya', 'narrative', { tags: ['Short Film'] }),
-  yt('_4hG0wSAXoU', 'One Live One Blank', 'narrative', { tags: ['Short Film'] }),
-  yt('1ZRo0NYj7GI', 'Pehlu', 'narrative', { tags: ['Short Film'] }),
-  yt('99K7cE_tO_0', 'The Mirror', 'narrative', { tags: ['Short Film'] }),
+  yt('iRlNM-tP0UA', 'Question Mark', 'narrative', { role: 'DoP · Editor · DI · VFX · Motion graphics · DIT', highlight: true, award: true, tags: ['Short Film'] }),
+  yt('eiPDl-pBDK0', 'Anjaan', 'narrative', { role: 'DoP · Editor · DI · DIT', award: true, tags: ['Short Film'] }),
+  yt('aZyUnre6P-c', 'Paywat', 'narrative', { role: 'DoP · Editor · DI · VFX', tags: ['Short Film'] }),
+  yt('P00wFoAXCxk', 'Good News', 'narrative', { role: 'Editor · DI', tags: ['Short Film'] }),
+  yt('LyqcqK9bVA4', 'For These Are Your Sins', 'narrative', { role: 'DoP · Editor · DI · VFX · DIT', tags: ['Short Film'] }),
+  yt('_HE3d1wNVfA', 'Bahr', 'narrative', { role: 'DoP · Editor · DI · VFX · DIT', award: true, tags: ['Short Film'] }),
+  yt('Tgdba-p4lRo', 'Saanp Seedi', 'narrative', { role: 'DoP · Editor · DI · VFX · DIT', tags: ['Short Film'] }),
+  yt('rQFBpsqHCCM', 'Bekarar Karke Hume', 'narrative', { role: 'DoP · Editor · DI · VFX · Motion graphics · DIT', award: true, tags: ['Short Film'] }),
+  yt('APuvw-bEZmU', 'Last Breath', 'narrative', { role: 'DoP · Editor · DI · VFX', tags: ['Horror'] }),
+  yt('orAXrJdr4jc', 'Parwah', 'narrative', { role: 'DoP · Editor · DI', tags: ['Short Film'] }),
+  yt('R78E534xcRg', 'Pados', 'narrative', { role: 'DoP · Editor · DI · VFX', tags: ['Short Film'] }),
+  yt('2mjchRGZ21w', 'Jo Guzar Gaya', 'narrative', { role: 'DoP · DI · VFX', tags: ['Short Film'] }),
+  yt('_4hG0wSAXoU', 'One Live One Blank', 'narrative', { role: 'Director · DoP · Editor · DI · VFX', tags: ['Short Film'] }),
+  yt('1ZRo0NYj7GI', 'Pehlu', 'narrative', { role: 'DoP · Editor · DI · DIT', tags: ['Short Film'] }),
+  yt('99K7cE_tO_0', 'The Mirror', 'narrative', { role: 'Director · DoP · Editor · DI · VFX · DIT', tags: ['Short Film'] }),
 
   // Reels
-  yt('b_b1zUJjjO4', 'Oregon Honey', 'reel', { tags: ['Reel'] }),
-  yt('_XXG2blBFes', 'July Coffee Beans', 'reel', { tags: ['Reel'] }),
-  yt('VdkY_xyT_wA', 'July — The Coffee', 'reel', { tags: ['Reel'] }),
-  yt('N-YvGYHAZY4', "Nature's Basket", 'reel', { tags: ['Reel'] }),
-  yt('oXQrsb0g8bA', 'Coffee Bar 2', 'reel', { tags: ['Reel'] }),
-  yt('v_-ITtwvU-Q', 'Coffee Bar 1', 'reel', { tags: ['Reel'] }),
-  yt('reLL1GgU1BQ', 'July Poster', 'reel', { tags: ['Reel'] }),
-  yt('-K6Uurrkg8c', 'Al Fresco', 'reel', { tags: ['Reel'] }),
+  yt('b_b1zUJjjO4', 'Oregon Honey', 'reel', { role: 'DoP · Editor · DI · VFX', tags: ['Reel'] }),
+  yt('_XXG2blBFes', 'July Coffee Beans', 'reel', { role: 'DoP · Editor · DI', tags: ['Reel'] }),
+  yt('VdkY_xyT_wA', 'July — The Coffee', 'reel', { role: 'DoP · Editor · DI', tags: ['Reel'] }),
+  yt('N-YvGYHAZY4', "Nature's Basket", 'reel', { role: 'DoP · Editor · DI', tags: ['Reel'] }),
+  yt('oXQrsb0g8bA', 'Coffee Bar 2', 'reel', { role: 'DoP · Editor · DI', tags: ['Reel'] }),
+  yt('v_-ITtwvU-Q', 'Coffee Bar 1', 'reel', { role: 'DoP · Editor · DI', tags: ['Reel'] }),
+  yt('reLL1GgU1BQ', 'July Poster', 'reel', { role: 'DoP · Editor · DI', tags: ['Reel'] }),
+  yt('-K6Uurrkg8c', 'Al Fresco', 'reel', { role: 'DoP · Editor · DI', tags: ['Reel'] }),
 
   // Commercials
-  yt('0z4bdm26OjM', 'The Golden Cage', 'commercial', { tags: ['Commercial'] }),
-  vm('1081046541', 'Aamchi Mumbai', 'commercial', { tags: ['Commercial'] }),
-  yt('4MK1XkdF1bE', 'Select — Coffee or Tea', 'commercial', { tags: ['Commercial'] }),
-  yt('R6dhyHhbBKg', 'Toyota Fortuner Legender', 'commercial', { tags: ['Automotive'] }),
-  yt('5ySyAqFdXa0', 'Iss Holi Bura Manenge', 'commercial', { tags: ['Commercial'] }),
-  yt('E3O0MEVAyGA', 'Routine Coffee', 'commercial', { tags: ['Observational'] }),
-  vm('1081047127', 'Charm of Editing', 'commercial', { tags: ['Editing'] }),
-  yt('hNc3PlSXk-k', 'Just Endure — Nike (Spec)', 'commercial', { tags: ['Spec Ad'] }),
+  yt('0z4bdm26OjM', 'The Golden Cage', 'commercial', { role: 'DoP · Editor · DI', tags: ['Commercial'] }),
+  vm('1081046541', 'Aamchi Mumbai', 'commercial', { role: 'DoP · Editor · DI', tags: ['Commercial'] }),
+  yt('4MK1XkdF1bE', 'Select — Coffee or Tea', 'commercial', { role: 'Director · DoP · Editor · DI', tags: ['Commercial'] }),
+  yt('R6dhyHhbBKg', 'Toyota Fortuner Legender', 'commercial', { role: 'Director · DoP · Editor · DI · VFX', tags: ['Automotive'] }),
+  yt('5ySyAqFdXa0', 'Iss Holi Bura Manenge', 'commercial', { role: 'DoP · Editor · DI', tags: ['Commercial'] }),
+  yt('E3O0MEVAyGA', 'Routine Coffee', 'commercial', { role: 'Director · DoP · Editor · DI', tags: ['Observational'] }),
+  vm('1081047127', 'Charm of Editing', 'commercial', { role: 'Director · DoP · Editor · DI · VFX', tags: ['Editing'] }),
+  yt('hNc3PlSXk-k', 'Just Endure — Nike (Spec)', 'commercial', { role: 'DoP · Editor · DI', tags: ['Spec Ad'] }),
 
   // Music videos
-  yt('yv9y7f4v6Yc', 'Raat Ko Jaagoon', 'music-video', { highlight: true, tags: ['Music Video'] }),
-  yt('3fNTMp8hbo8', 'Kahaani', 'music-video', { tags: ['Music Video'] }),
-  yt('BpuHTL4sawk', 'Impression — Shalmali Kholgade', 'music-video', { tags: ['Music Video'] }),
-  yt('ADhhRIkNcR8', 'Door Ja — Parvathy Naveen', 'music-video', { tags: ['Music Video'] }),
-  yt('48NFDeX2eg0', 'I Got The Keys — Rex Meet', 'music-video', { tags: ['Music Video'] }),
-  yt('zAm0H3AYpes', 'Kasar Na Chhodna', 'music-video', { award: true, tags: ['Music Video'] }),
-  yt('ZLK2zrXfOXI', 'Ae Mere Watan', 'music-video', { tags: ['Music Video'] }),
-  yt('EDG98qMv7YI', 'Communicate — Nakshtra', 'music-video', { tags: ['Music Video'] }),
-  yt('2lghhduCf-E', 'Ishq Di Baajiyaan', 'music-video', { tags: ['Cover'] }),
-  yt('VuXjbj4dtaY', 'Dil-e-Nadaan', 'music-video', { tags: ['Music Video'] }),
-  yt('blPNRqXz4lA', 'Stratosphere', 'music-video', { tags: ['Music Video'] }),
-  yt('jL8HQBH08dQ', 'Tere Bina — PaperParachute', 'music-video', { tags: ['Music Video'] }),
+  yt('yv9y7f4v6Yc', 'Raat Ko Jaagoon', 'music-video', { role: 'DoP · Editor · DI · VFX · DIT', highlight: true, tags: ['Music Video'] }),
+  yt('3fNTMp8hbo8', 'Kahaani', 'music-video', { role: 'Editor', tags: ['Music Video'] }),
+  yt('BpuHTL4sawk', 'Impression — Shalmali Kholgade', 'music-video', { role: 'VFX', tags: ['Music Video'] }),
+  yt('ADhhRIkNcR8', 'Door Ja — Parvathy Naveen', 'music-video', { role: 'DI', tags: ['Music Video'] }),
+  yt('48NFDeX2eg0', 'I Got The Keys — Rex Meet', 'music-video', { role: 'Editor · DI · VFX', tags: ['Music Video'] }),
+  yt('zAm0H3AYpes', 'Kasar Na Chhodna', 'music-video', { role: 'DI', award: true, tags: ['Music Video'] }),
+  yt('ZLK2zrXfOXI', 'Ae Mere Watan', 'music-video', { role: 'DI', tags: ['Music Video'] }),
+  yt('EDG98qMv7YI', 'Communicate — Nakshtra', 'music-video', { role: 'DI', tags: ['Music Video'] }),
+  yt('2lghhduCf-E', 'Ishq Di Baajiyaan', 'music-video', { role: 'DI', tags: ['Cover'] }),
+  yt('VuXjbj4dtaY', 'Dil-e-Nadaan', 'music-video', { role: 'DoP · Editor · DI', tags: ['Music Video'] }),
+  yt('blPNRqXz4lA', 'Stratosphere', 'music-video', { role: 'DI', tags: ['Music Video'] }),
+  yt('jL8HQBH08dQ', 'Tere Bina — PaperParachute', 'music-video', { role: 'DoP · Editor · DI', tags: ['Music Video'] }),
 
   // ── 02 · PHOTO & GRAPHICS ────────────────────────────────────────────────
   // Graphics — real graphic-design work, drop new files in public/graphics/graphics/
@@ -370,44 +368,55 @@ export const PROJECTS = [
   },
 ]
 
-// Certificates — real credentials, each openable (click → full view). The
-// styled SVG stand-ins live in public/certificates/; overwrite any of them
-// with a real scan (keep the filename, or update `image` here) to swap it.
+// Certificates. `scan` and `thumb` are the document as issued: with them, the card gets a
+// "View original" button. Leave them out until the real document is there.
+// `title` is the label on the card; `course` is the name printed on the document.
 export const CERTIFICATES = [
   {
     id: 'cert-wwi-degree',
     title: 'BSc. in Filmmaking',
     issuer: 'Whistling Woods International',
     year: '2025',
-    image: asset('/certificates/cert-5.svg'),
   },
   {
     id: 'cert-freelance-colorist',
-    title: 'Freelance Colorist',
+    title: 'Qazi Freelance Colorist',
+    course: 'Freelance Colorist',
     issuer: 'Online Course · Certificate of Completion',
     year: '2026',
-    image: asset('/certificates/cert-4.svg'),
+    scan: asset('/certificates/freelance-colorist.webp'),
+    thumb: asset('/certificates/freelance-colorist-s.webp'),
+    scanHeight: 1273,
   },
   {
     id: 'cert-dolby-vision',
-    title: 'Dolby Vision Essentials Training',
+    title: 'Dolby Vision Certified',
+    course: 'Dolby Vision Essentials Training',
     issuer: 'Dolby Institute',
     year: '2025',
-    image: asset('/certificates/cert-3.svg'),
+    scan: asset('/certificates/dolby-vision-essentials.webp'),
+    thumb: asset('/certificates/dolby-vision-essentials-s.webp'),
+    scanHeight: 1272,
   },
   {
     id: 'cert-bmd-grading',
-    title: 'Color Grading with DaVinci Resolve 18',
+    title: 'BMD Certified Colorist',
+    course: 'Color Grading with DaVinci Resolve 18',
     issuer: 'Blackmagic Design',
     year: '2023',
-    image: asset('/certificates/cert-1.svg'),
+    scan: asset('/certificates/resolve-color-grading.webp'),
+    thumb: asset('/certificates/resolve-color-grading-s.webp'),
+    scanHeight: 1391,
   },
   {
     id: 'cert-bmd-intro',
-    title: 'Introduction to DaVinci Resolve 18',
+    title: 'Professional in DaVinci Resolve',
+    course: 'Introduction to DaVinci Resolve 18',
     issuer: 'Blackmagic Design',
     year: '2023',
-    image: asset('/certificates/cert-2.svg'),
+    scan: asset('/certificates/resolve-introduction.webp'),
+    thumb: asset('/certificates/resolve-introduction-s.webp'),
+    scanHeight: 1391,
   },
 ]
 
@@ -491,17 +500,17 @@ export const PROFILE = {
   name: 'Saksham Goel',
   tagline: 'Post Production & Design Studio',
   intro:
-    'I make films look the way stories feel — from the set to the grade to the final frame on screen.',
+    'I make films look the way stories feel, from the set to the grade to the final frame on screen.',
   // Quick proof points shown in the hero (kept in sync with your other site)
   stats: [
     { value: '50+', label: 'Projects' },
-    { value: '10+', label: 'Global Brands' },
+    { value: '10+', label: 'Brands' },
     { value: '3', label: 'Festival Honors' },
     { value: '4', label: 'Years Experience' },
   ],
   email: 'thesakshamgoel@gmail.com',
   phone: '+91 75081 81811',
-  bio: 'Mumbai-trained filmmaker with a BSc. in Filmmaking from Whistling Woods International. From second-unit DP, editing, colour, visual design and post management on the feature "Madhupyaala" to shooting the short film "Supaari", I move fluidly between the set and the grade — always in service of the story.',
+  bio: 'Mumbai-trained filmmaker. On the feature film Madhupyaala I was second unit DP, editor, colourist, visual designer and post manager. I also shot the short film Supaari. I move between the set and the grade, always in service of the story.',
   instagram: 'https://www.instagram.com/thesakshamgoel/',
   instagramHandle: 'thesakshamgoel',
   // Drop your portrait at public/photo.jpg and your CV at public/cv.pdf.

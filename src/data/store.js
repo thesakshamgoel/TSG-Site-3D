@@ -163,6 +163,13 @@ export function usePortfolio() {
   return useSyncExternalStore(subscribe, getSnapshot, getSnapshot)
 }
 
+/** For the reel pages, which run without React: calls back now and on every change. */
+export function watchPortfolio(cb) {
+  const run = () => cb(getSnapshot())
+  run()
+  return subscribe(run)
+}
+
 export function projectsByCategory(projects, categoryId) {
   const items = projects.filter((p) => p.category === categoryId)
   return items.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0))

@@ -26,7 +26,7 @@ export default function StarTunnel({ intensity = 1, speed, reduced = false, clas
     if (!c) return
     const ctx = c.getContext('2d', { alpha: true })
     const small = window.matchMedia('(max-width: 720px)').matches
-    const N = LITE ? (small ? 70 : 110) : 200
+    const N = LITE ? (small ? 85 : 130) : 250
     let W = 0, H = 0, raf = null, last = 0, lastY = window.scrollY, vel = 0, onScreen = true, cleared = false
     const stars = Array.from({ length: N }, () => ({ x: 0, y: 0, z: 0, pz: 0 }))
     const seed = (s, far) => {
@@ -78,9 +78,9 @@ export default function StarTunnel({ intensity = 1, speed, reduced = false, clas
         const tz = Math.min(1, s.z + (s.pz - s.z) * trail)
         const px = cx + (s.x / tz) * f, py = cy + (s.y / tz) * f
         if (x < -40 || x > W + 40 || y2 < -40 || y2 > H + 40) { seed(s, true); continue }
-        const a = Math.min(1, (1 - s.z) * 1.4) * k
-        ctx.strokeStyle = `rgba(255, 240, 214, ${(a * 0.85).toFixed(2)})`
-        ctx.lineWidth = (1 - s.z) * 2.2 + 0.3 + Math.min(vel, 90) * 0.006
+        const a = Math.min(1, (1 - s.z) * 1.75) * k
+        ctx.strokeStyle = `rgba(255, 240, 214, ${(a * 0.95).toFixed(2)})`
+        ctx.lineWidth = (1 - s.z) * 2.4 + 0.55 + Math.min(vel, 90) * 0.006
         ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x + 0.01, y2 + 0.01); ctx.stroke()
       }
       raf = requestAnimationFrame(draw)

@@ -13,11 +13,11 @@ export default function FilmHUD() {
   const [on, setOn] = useState(false)
 
   useEffect(() => {
-    const hero = document.getElementById('hero')
-    if (!hero) return
-    const io = new IntersectionObserver(([e]) => setOn(e.intersectionRatio > 0.45), { threshold: [0, 0.45, 1] })
-    io.observe(hero)
-    return () => io.disconnect()
+    // gone before the hero's lettering moves down across it
+    const read = () => setOn(window.scrollY < window.innerHeight * 0.08)
+    read()
+    window.addEventListener('scroll', read, { passive: true })
+    return () => window.removeEventListener('scroll', read)
   }, [])
 
   useEffect(() => {

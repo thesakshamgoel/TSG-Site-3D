@@ -1,0 +1,263 @@
+.aw {
+  padding-top: 8px;
+}
+.acc {
+  position: relative;
+  height: clamp(300px, 58svh, 560px);
+  overflow: clip;
+}
+.acc .pn {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  overflow: hidden;
+  will-change: transform, clip-path;
+  text-align: left;
+}
+.acc img {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+.acc .pn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 52%, rgba(5, 5, 6, 0.88));
+}
+.acc .bigt,
+.acc .smt {
+  position: absolute;
+  z-index: 1;
+  left: 20px;
+  bottom: 18px;
+  line-height: 1.25;
+  font-weight: 500;
+}
+.acc .bigt {
+  font-size: 1.7rem;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.acc .bigt em {
+  display: block;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1.05rem;
+  letter-spacing: 0;
+  color: #d3d0c8;
+}
+.acc .smt {
+  font-size: 1.08rem;
+  left: 16px;
+}
+.idx {
+  padding-top: clamp(40px, 7vh, 72px);
+}
+.tools {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  background: var(--bg);
+  margin-bottom: 14px;
+}
+.flt {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex: 1;
+  min-width: 0;
+}
+.q {
+  position: relative;
+  flex: none;
+  width: 220px;
+}
+.q svg {
+  position: absolute;
+  left: 15px;
+  top: 12px;
+  width: 20px;
+  fill: none;
+  stroke: var(--dim);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.q input {
+  width: 100%;
+  height: 44px;
+  border-radius: 99px;
+  border: 1px solid var(--rule);
+  background: #0e0d0f;
+  color: var(--text);
+  font: inherit;
+  padding: 0 14px 0 42px;
+  outline-offset: 2px;
+}
+.q input::placeholder {
+  color: var(--dim);
+  opacity: 1;
+}
+.q input::-webkit-search-cancel-button {
+  filter: invert(1);
+}
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px 14px;
+  align-items: start;
+}
+.grid2 .cell {
+  --ar: 1.6;
+  min-width: 0;
+}
+.grid2 .cell.hide {
+  display: none;
+}
+.grid2 .pad img {
+  padding: 9%;
+  object-fit: contain;
+}
+.none {
+  padding: 40px 0;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 1.2rem;
+}
+.none[hidden] {
+  display: none;
+}
+.cntx {
+  padding-top: 26px;
+}
+.grid2.list {
+  grid-template-columns: 1fr 1fr;
+  gap: 0 40px;
+}
+.list .cell {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 64px;
+  padding-block: 8px;
+  border-bottom: 1px solid var(--rule);
+  transition: padding 0.5s var(--ease);
+}
+.list .im {
+  width: 76px;
+  flex: none;
+  border-radius: 4px;
+}
+.list b {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  font-size: 1.15rem;
+  white-space: normal;
+}
+.list small {
+  flex: 0 1 auto;
+  max-width: 56%;
+  text-align: right;
+  text-wrap: balance;
+}
+.float {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 20;
+  width: 320px;
+  aspect-ratio: 1.6;
+  object-fit: cover;
+  border-radius: 6px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+  will-change: transform;
+}
+.float.on {
+  opacity: 1;
+}
+@media (max-width: 900px) {
+  .acc {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    height: 52svh;
+    margin-inline: -14px;
+    padding: 0 14px;
+    scroll-padding: 14px;
+  }
+  .acc .pn {
+    position: relative;
+    flex: none;
+    width: 78vw !important;
+    clip-path: none !important;
+    transform: none !important;
+    border-radius: 8px;
+    scroll-snap-align: start;
+  }
+  .acc img {
+    width: 100% !important;
+    left: 0;
+    transform: none !important;
+  }
+  .acc .smt {
+    display: none;
+  }
+  .acc .bigt {
+    opacity: 1 !important;
+    font-size: 1.4rem;
+    right: 16px;
+    white-space: normal;
+    text-align: left;
+  }
+  .tools {
+    flex-wrap: wrap;
+  }
+  .q {
+    flex: 1;
+    width: auto;
+  }
+  .flt {
+    order: 3;
+    flex: 1 1 100%;
+    margin-inline: -14px;
+    padding: 0 14px;
+  }
+  .grid2 {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 10px;
+  }
+  .grid2.list {
+    grid-template-columns: 1fr;
+  }
+  .list .cell {
+    display: grid;
+    grid-template-columns: 76px 1fr;
+    gap: 0 14px;
+    align-content: center;
+  }
+  .list .im {
+    grid-row: 1 / 3;
+  }
+  .list small {
+    max-width: none;
+    text-align: left;
+  }
+  .float {
+    display: none;
+  }
+}

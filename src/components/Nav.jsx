@@ -1,34 +1,18 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import AuthPortal from './AuthPortal'
+import { PAGES } from '../reels/routes'
 import './Nav.css'
 import { asset } from '../data/asset'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 
-const LINKS = [
-  { id: 'film', label: 'Film & Video' },
-  { id: 'graphics', label: 'Graphics' },
-  { id: 'about', label: 'About' },
-]
 
-export default function Nav({ name, onOpenConsole, onNavigate, galleryCat }) {
+export default function Nav({ name, onOpenConsole, onNavigate }) {
   const [scrolled, setScrolled] = useState(false)
   const [hidden, setHidden] = useState(false)
   const reduced = useReducedMotion()
-  // a thin gold line rests under the section you are in, and slides to
-  // whatever you point at
-  const [inAbout, setInAbout] = useState(false)
+  // a thin gold line slides to whatever you point at
   const [hover, setHover] = useState(null)
-  const here = galleryCat || (inAbout ? 'about' : null)
-  const lens = hover || here
-
-  useEffect(() => {
-    const el = document.getElementById('about')
-    if (!el) return
-    const io = new IntersectionObserver(([e]) => setInAbout(e.isIntersecting), { rootMargin: '-45% 0px -45% 0px' })
-    io.observe(el)
-    return () => io.disconnect()
-  }, [])
 
   useEffect(() => {
     let raf = null
@@ -73,21 +57,19 @@ export default function Nav({ name, onOpenConsole, onNavigate, galleryCat }) {
           <span className="nav__name">TSG Studios</span>
         </a>
 
-        <nav className="nav__links" onPointerLeave={() => setHover(null)}>
-          {LINKS.map((l, i) => (
+        <nav className="nav__links" aria-label="Reels" onPointerLeave={() => setHover(null)}>
+          {PAGES.map((p, i) => (
+            // data-p: the slate handles the click
             <a
-              key={l.id}
-              href={`#${l.id}`}
-              className={l.id === here ? 'is-here' : ''}
-              aria-current={l.id === here ? 'page' : undefined}
-              onClick={(e) => go(e, l.id)}
-              onPointerEnter={(e) => e.pointerType === 'mouse' && setHover(l.id)}
-              onFocus={() => setHover(l.id)}
+              key={p.href}
+              href={p.href}
+              data-p={i}
+              onPointerEnter={(e) => e.pointerType === 'mouse' && setHover(i)}
+              onFocus={() => setHover(i)}
               onBlur={() => setHover(null)}
             >
-              <span className="nav__no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <span className="nav__label">{l.label}</span>
-              {lens === l.id && (
+              {p.name}
+              {hover === i && (
                 <motion.span
                   layoutId="nav-line"
                   className="nav__line"

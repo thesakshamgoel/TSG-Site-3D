@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { reopenConsent } from './consent'
 import './LegalDialog.css'
 
-const UPDATED = '3 November 2026'
+const UPDATED = '25 December 2026'
 const EMAIL = 'thesakshamgoel@gmail.com'
 
 function Privacy() {
@@ -17,7 +17,9 @@ function Privacy() {
       <h3>When you only browse</h3>
       <p>
         I do not run analytics or advertising on this site and it sets no cookies of its own. It
-        stores one note on your device: your choice about embedded content. The site is hosted on
+        stores a few notes on your device: your choice about embedded content, whether the scopes on
+        the DI page are shown, and a take number for the page transition, which goes when you close
+        the tab. The site is hosted on
         GitHub Pages, which keeps ordinary server logs (such as your IP address) under{' '}
         <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noreferrer">GitHub&rsquo;s privacy statement</a>.
         Fonts and most images are served from this site. Two things are not, and they load as soon
@@ -35,14 +37,14 @@ function Privacy() {
       </p>
       <h3>Signing in with Google</h3>
       <p>
-        Sending a form or seeing my contact details needs a Google sign-in. Firebase Authentication
+        Leaving a review or seeing my phone number needs a Google sign-in. An enquiry does not. Firebase Authentication
         (a Google service) records your account so you stay signed in. I use your name and email to
         fill in the form for you. I do not use it for anything else. You can sign out at any time.
       </p>
       <h3>Embedded content, only if you allow it</h3>
       <p>
         The Instagram feed (provided by Elfsight) and the film previews that play on the page
-        (YouTube, Vimeo) come from other companies. If you choose &ldquo;Allow embeds&rdquo; they load, may set their own cookies, and
+        (YouTube, Vimeo) come from other companies. If you choose &ldquo;Allow embeds&rdquo;, or press &ldquo;Play here&rdquo; on a film, they load, may set their own cookies, and
         can see your IP address and that you visited. If you choose &ldquo;Essential only&rdquo;
         none of them load and you get plain links instead. You can change your choice at any time
         with &ldquo;Cookie settings&rdquo; at the bottom of the page.

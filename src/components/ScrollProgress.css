@@ -8,7 +8,9 @@
   flex-direction: column;
   align-items: center;
   gap: 12px;
+  transition: opacity 0.3s, visibility 0.3s;
 }
+.sprog.is-away { opacity: 0; visibility: hidden; }
 .sprog__count {
   font-size: 0.66rem;
   letter-spacing: 0.08em;
@@ -70,8 +72,7 @@
 }
 .sprog__node:hover { background: var(--gold-soft); }
 
-/* names: a small chip to the left, only on hover, or for the active section
-   while the visitor is scrolling */
+/* names: a small chip to the left, only on hover or focus */
 .sprog__label {
   position: absolute;
   right: 18px;
@@ -92,8 +93,7 @@
   transition: opacity 0.25s cubic-bezier(0.23, 1, 0.32, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .sprog__node:hover .sprog__label,
-.sprog__node:focus-visible .sprog__label,
-.sprog.is-moving .sprog__node.is-on .sprog__label {
+.sprog__node:focus-visible .sprog__label {
   opacity: 1;
   transform: translate(0, -50%);
 }

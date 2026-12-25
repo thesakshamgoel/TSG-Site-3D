@@ -115,6 +115,7 @@ const ROLE_OPTIONS = [
   { key: 'DI', label: 'DI' },
   { key: 'EDITOR', label: 'Editor' },
   { key: 'VFX', label: 'VFX' },
+  { key: 'MOTION', label: 'Motion graphics' },
   { key: 'DIRECTION', label: 'Director' },
   { key: 'DIT', label: 'DIT' },
 ]

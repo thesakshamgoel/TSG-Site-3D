@@ -50,8 +50,10 @@
   font-style: italic;
 }
 .mq__track--o span {
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(233, 184, 114, 0.7);
+  /* the fill hides the strokes where letter parts cross, so only the outline shows */
+  color: #060609;
+  -webkit-text-stroke: 3px #a88654;
+  paint-order: stroke fill;
 }
 .mq__track--lit span { color: var(--gold); }
 .mq__track i {

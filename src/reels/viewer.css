@@ -1,0 +1,412 @@
+/* shared by Edit, Cinematography, Graphics, Motion Design and All Works. Fraunces carries all reading text; DM Mono is only for timecode and colour codes. */
+.wrap {
+  width: min(1328px, 100vw - 48px);
+  margin-inline: auto;
+}
+.pg {
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+}
+.sub {
+  color: var(--dim);
+}
+h2 {
+  font-size: 1.7rem;
+  line-height: 1.2;
+}
+.hd {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.hd .sub {
+  margin-right: auto;
+}
+.sec {
+  padding-top: clamp(56px, 10vh, 104px);
+}
+/* a line of text that changes: the old one leaves upwards, the new one follows */
+.sw {
+  display: grid;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.sw > span {
+  grid-area: 1/1;
+  min-width: 0;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 99px;
+  background: var(--gold);
+  color: #14100a;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    transform 0.3s var(--ease),
+    background 0.3s;
+}
+.btn:hover {
+  background: #f3c98a;
+}
+.btn:active {
+  transform: scale(0.96);
+}
+.btn svg {
+  width: 16px;
+  fill: currentColor;
+}
+.rb {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--rule);
+  display: grid;
+  place-items: center;
+  transition:
+    box-shadow 0.3s,
+    transform 0.3s var(--ease);
+}
+.rb:hover {
+  box-shadow: inset 0 0 0 1px var(--gold);
+}
+.rb:active {
+  transform: scale(0.92);
+}
+.rb svg {
+  width: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pill {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 99px;
+  color: var(--dim);
+  white-space: nowrap;
+  box-shadow: inset 0 0 0 1px var(--rule);
+  transition:
+    color 0.3s,
+    background 0.3s,
+    transform 0.3s var(--ease);
+}
+.pill:hover {
+  color: var(--text);
+}
+.pill:active {
+  transform: scale(0.96);
+}
+.pill[aria-pressed='true'] {
+  background: var(--gold);
+  color: #14100a;
+  box-shadow: none;
+}
+.pill span {
+  margin-left: 7px;
+  font-variant-numeric: tabular-nums;
+}
+/* pictures open like a matte when they arrive */
+.mt {
+  overflow: hidden;
+  clip-path: inset(46% 0);
+  transition: clip-path 1.1s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--k, 0) * 70ms);
+}
+.mt img {
+  transform: scale(1.14);
+  transition: transform 1.6s var(--ease) calc(var(--k, 0) * 70ms);
+}
+.seen .mt,
+.mt.seen {
+  clip-path: inset(0);
+}
+.seen .mt img,
+.mt.seen img {
+  transform: none;
+}
+/* rows where every picture keeps its own shape */
+.rows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.rows::after {
+  content: '';
+  flex: 1000 1 0;
+}
+.rows > * {
+  flex: var(--ar) 1 calc(var(--ar) * var(--rh, 230px));
+  min-width: 0;
+  max-width: 100%;
+}
+.cell {
+  display: block;
+  text-align: left;
+  color: inherit;
+}
+.cell .im {
+  position: relative;
+  display: block;
+  aspect-ratio: var(--ar);
+  background: #111;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.cell .im::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 2px var(--gold);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.cell:hover .im::after,
+.cell:focus-visible .im::after {
+  opacity: 1;
+}
+.cell:active .im {
+  transform: scale(0.985);
+}
+.cell .im {
+  transition:
+    clip-path 1.1s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--k, 0) * 70ms),
+    transform 0.3s var(--ease);
+}
+.cell b {
+  display: block;
+  font-weight: 500;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  margin-top: 9px;
+  transition: color 0.3s;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cell:hover b {
+  color: var(--gold);
+}
+.cell small {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--dim);
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+/* viewer */
+.lb {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: none;
+  color: var(--text);
+  overflow: hidden;
+}
+.lb::backdrop {
+  background: none;
+}
+.lb .bg {
+  position: absolute;
+  inset: 0;
+  background: #070607;
+}
+.lb .in {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  padding: 14px max(24px, 50vw - 664px) 24px;
+}
+.lb .top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+.lb .stg {
+  position: relative;
+  min-height: 0;
+}
+.lb .fig {
+  position: absolute;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #111;
+}
+.lb .fig img,
+.lb iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.lb .fig .plate {
+  position: absolute;
+  inset: 0;
+}
+.lb .fig.pad img {
+  inset: 12%;
+  width: 76%;
+  height: 76%;
+  object-fit: contain;
+}
+.lb .ft {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+}
+.lb .ft > div:first-child {
+  margin-right: auto;
+  min-width: 0;
+}
+.lb .ft strong {
+  display: block;
+  font-weight: 500;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.lb .ft span {
+  color: var(--dim);
+}
+.pal {
+  display: flex;
+  gap: 6px;
+}
+.pal button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  transition:
+    transform 0.3s var(--ease),
+    background-color 0.6s;
+}
+.pal button:hover {
+  transform: translateY(-3px);
+}
+.pal button:active {
+  transform: scale(0.9);
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  z-index: 60;
+  padding: 12px 20px;
+  border-radius: 99px;
+  background: var(--text);
+  color: #14100a;
+  transform: translate(-50%, 80px);
+  transition: transform 0.5s var(--ease);
+  pointer-events: none;
+}
+.toast.on {
+  transform: translate(-50%, 0);
+}
+.toast .mono {
+  font-size: 1rem;
+}
+@media (max-width: 900px) {
+  .cell b {
+    white-space: normal;
+  }
+  .wrap {
+    width: calc(100vw - 28px);
+  }
+  .hd {
+    flex-wrap: wrap;
+    gap: 2px 14px;
+  }
+  h1 {
+    font-size: 1.8rem;
+  }
+  h2 {
+    font-size: 1.5rem;
+  }
+  .rows {
+    gap: 18px 10px;
+    --rh: 150px;
+  }
+  .lb .in {
+    padding: 8px 14px 16px;
+  }
+  .lb .ft {
+    flex-wrap: wrap;
+  }
+  .lb .ft > div:first-child {
+    flex: 1 1 100%;
+  }
+  .lb .ft strong {
+    font-size: 1.3rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mt {
+    clip-path: none;
+  }
+  .mt img {
+    transform: none;
+  }
+}
+
+/* asking before a video site is loaded */
+.ask {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  padding: 20px;
+  text-align: center;
+  background: rgba(7, 6, 7, 0.86);
+  font-size: 1.15rem;
+}
+.ask > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.btn.line {
+  background: none;
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+}
+.btn.line:hover {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--gold);
+}

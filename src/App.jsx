@@ -1,12 +1,11 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react'
-import { AnimatePresence } from 'framer-motion'
 import Nav from './components/Nav'
 import Hero from './sections/Hero'
-import Highlights from './sections/Highlights'
-import Work from './sections/Work'
+import Marquee from './sections/Marquee'
+import Reels from './sections/Reels'
+import Credentials from './sections/Credentials'
 import About from './sections/About'
 import Footer from './components/Footer'
-import Lightbox from './components/Lightbox'
 import Loader from './components/Loader'
 import Cursor from './components/Cursor'
 import ToastViewport from './components/Toast'
@@ -15,16 +14,11 @@ import InstaFeed from './components/InstaFeed'
 import ScrollProgress from './components/ScrollProgress'
 import MobileTabBar from './components/MobileTabBar'
 import ConsolePin from './console/ConsolePin'
-import CategoryGallery from './components/CategoryGallery'
 import { usePortfolio } from './data/store'
 import { thumbFor } from './data/media'
 import { firebaseEnabled } from './firebase/config'
 import { watchOwner } from './firebase/auth'
 import { useLenis } from './hooks/useLenis'
-import ReelWall from './sections/ReelWall'
-import GradeWheels from './sections/GradeWheels'
-import Intertitle from './components/Intertitle'
-import Marquee from './sections/Marquee'
 import ConsentBar from './components/ConsentBar'
 import LegalDialog from './components/LegalDialog'
 import StarTunnel from './components/StarTunnel'
@@ -33,16 +27,21 @@ import './App.css'
 // Code-split the heavy bits so the hero content paints first.
 const DevConsole = lazy(() => import('./console/DevConsole'))
 
-// stars are 0.6 bright over the hero, full while the films wall is pinned,
-// and fade out as the wall leaves the screen
-// The wall's position is measured about once a second, never per frame, so
+// coming back from a reel, or following a link to one part of the page: no intro
+const START = window.START || ''
+const BACK = START === '#in'
+const DIRECT = BACK || /^#(about|credentials|reviews|contact|privacy|terms)$/.test(START)
+
+// stars are 0.7 bright over the hero, full while the cards are pinned, and stay
+// on at half strength behind the rest of the page
+// The section's position is measured about once a second, never per frame, so
 // this adds no layout work to scrolling.
 const wall = { top: 0, h: 0, at: -1e9 }
 function pageStars() {
   const now = performance.now()
   if (now - wall.at > 1000) {
     wall.at = now
-    const el = document.getElementById('reelwall')
+    const el = document.getElementById('reels')
     if (el) {
       let y = 0
       for (let n = el; n; n = n.offsetParent) y += n.offsetTop
@@ -50,7 +49,7 @@ function pageStars() {
       wall.h = el.offsetHeight
     }
   }
-  if (!wall.h) return 0.6
+  if (!wall.h) return 0.7
   const H = window.innerHeight
   const top = wall.top - window.scrollY
   // the reel can sit under the hero (top 0): then it "arrives" as the camera
@@ -59,18 +58,17 @@ function pageStars() {
     ? Math.min(1, Math.max(0, (window.scrollY - wall.top - 0.4 * H) / (0.5 * H)))
     : Math.min(1, Math.max(0, 1 - top / H))
   const leave = Math.min(1, Math.max(0, (top + wall.h) / H))
-  return (0.6 + 0.4 * arrive) * leave
+  return 0.5 + (0.2 + 0.3 * arrive) * leave
 }
+
+const WORDS = ['Light', 'Story', 'Shoot', 'Editing', 'VFX', 'Sound', 'DI', 'Grade', 'Deliver']
 
 export default function App() {
   const data = usePortfolio()
   // loaded: the hand-off has started and the page is revealed under the
   // loader; logoLanded: the loader's mark has landed on the hero logo
-  const [loaded, setLoaded] = useState(false)
-  const [logoLanded, setLogoLanded] = useState(false)
-  const [lightbox, setLightbox] = useState(null)
-  const [galleryCat, setGalleryCat] = useState(null)
-  const [galleryOrigin, setGalleryOrigin] = useState({ x: 50, y: 50 })
+  const [loaded, setLoaded] = useState(DIRECT)
+  const [logoLanded, setLogoLanded] = useState(DIRECT)
   const [consoleOpen, setConsoleOpen] = useState(false)
   // the console opens only for the owner's Google account (Firebase Auth)
   const [ownerAuthed, setOwnerAuthed] = useState(false)
@@ -79,16 +77,8 @@ export default function App() {
   useEffect(() => watchOwner((user) => setOwnerAuthed(!!user)), [])
   // "Get in touch" asks the About section to open a specific contact tab.
   // The bumping nonce makes repeat clicks re-trigger the switch.
-  const [contactReq, setContactReq] = useState({ tab: 'review', n: 0 })
+  const [contactReq, setContactReq] = useState({ tab: 'project', n: 0 })
 
-  const openCategory = useCallback((id, origin) => {
-    if (origin) setGalleryOrigin(origin)
-    setGalleryCat(id)
-  }, [])
-
-  // the trail from first idea to delivered film, set as the big type divider
-  const marqueeWords = useMemo(() => ['Light', 'Story', 'Shoot', 'Editing', 'VFX', 'Sound', 'DI', 'Grade', 'Deliver'], [])
-  const snapIds = useMemo(() => ['top', 'highlights', 'grade', 'work'], [])
   // film frames for the loader's reel tunnel (small thumbnails, fast to fetch)
   const loaderThumbs = useMemo(
     () => data.projects.filter((p) => p.category === 'film').slice(0, 14).map((p) => thumbFor(p)),
@@ -97,11 +87,11 @@ export default function App() {
   const progressSections = useMemo(
     () => [
       { id: 'top', label: 'Intro' },
-      { id: 'reelwall', label: 'The reel' },
-      { id: 'highlights', label: 'Featured' },
-      { id: 'grade', label: 'The grade' },
-      { id: 'work', label: 'Work' },
+      { id: 'reels', label: 'Reels' },
       { id: 'about', label: 'About' },
+      { id: 'credentials', label: 'Recognition' },
+      { id: 'reviews', label: 'Kind words' },
+      { id: 'contact', label: 'Contact' },
     ],
     []
   )
@@ -115,8 +105,8 @@ export default function App() {
     setLegal(null)
     try { history.replaceState(null, '', window.location.pathname + window.location.search) } catch {}
   }, [])
-  const paused = !!(galleryCat || lightbox || consoleOpen || legal)
-  const { scrollToId, indexRef } = useLenis(logoLanded, paused)
+  const paused = !!(consoleOpen || legal)
+  const { scrollToId } = useLenis(logoLanded, paused)
 
   // section titles reveal as they enter the viewport
   useEffect(() => {
@@ -178,46 +168,27 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
-  // Escape closes only the topmost overlay — lightbox, then gallery, then
-  // console — rather than every open component independently listening and
-  // all closing at once.
   useEffect(() => {
-    const onKey = (e) => {
-      if (e.key !== 'Escape') return
-      if (lightbox) setLightbox(null)
-      else if (galleryCat) setGalleryCat(null)
-      else if (consoleOpen) setConsoleOpen(false)
-    }
+    const onKey = (e) => e.key === 'Escape' && setConsoleOpen(false)
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [lightbox, galleryCat, consoleOpen])
+  }, [])
 
   const navigate = useCallback(
     (id) => {
-      // map nav ids onto real sections; category links open the gallery
-      if (['film', 'graphics'].includes(id)) {
-        openCategory(id)
-      } else if (id === 'contact') {
-        // "Get in touch" → the Reviews (testimonials) block in About — a couple
-        // of scrolls above the contact form — and pre-select the "Leave a
-        // Review" tab on the form below it. Enter tail free-scroll first so the
-        // wheel handler doesn't snap back after the smooth scroll.
-        setGalleryCat(null)
-        setContactReq((r) => ({ tab: 'review', n: r.n + 1 }))
-        const el = document.getElementById('reviews') || document.getElementById('contact')
-        if (el) {
-          if (indexRef) indexRef.current = snapIds.length
-          scrollToId(el.id)
-        } else {
-          scrollToId('about')
-        }
-      } else {
-        setGalleryCat(null)
-        scrollToId(id)
-      }
+      if (id === 'contact') setContactReq((r) => ({ tab: 'project', n: r.n + 1 }))
+      scrollToId(id)
     },
-    [scrollToId, indexRef, snapIds]
+    [scrollToId]
   )
+
+  // a link from a reel page to one part of this one
+  useEffect(() => {
+    if (!DIRECT || BACK) return
+    const id = START.slice(1)
+    const t = setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }), 300)
+    return () => clearTimeout(t)
+  }, [])
 
   return (
     <>
@@ -245,7 +216,6 @@ export default function App() {
           name={data.profile.name}
           onOpenConsole={() => setConsoleOpen(true)}
           onNavigate={navigate}
-          galleryCat={galleryCat}
         />
 
         <main>
@@ -255,36 +225,18 @@ export default function App() {
             logoHidden={!logoLanded}
           />
 
-          <ReelWall projects={data.projects} stats={data.profile.stats} onOpenProject={(p) => setLightbox(p)} />
+          <Reels back={BACK} onReady={() => window.homeReady?.()} />
 
-          <Highlights
-            projects={data.featuredProjects}
-            onOpenProject={(p) => setLightbox(p)}
-          />
-
-          <Intertitle title="The grade" />
-
-          <GradeWheels comparisons={data.comparisons} onOpenImage={(img) => setLightbox(img)} />
-
-          <Intertitle title="The work" />
-
-          <Work
-            categories={data.categories}
-            projects={data.projects}
-            onOpenCategory={openCategory}
-          />
-
-          <Marquee words={marqueeWords} reverse />
+          <Marquee words={WORDS} reverse />
 
           <About
             profile={data.profile}
             projects={data.projects}
-            certificates={data.certificates}
-            experiences={data.experiences}
             reviews={data.displayReviews}
             contactReq={contactReq}
-            onViewImage={(img) => setLightbox(img)}
-          />
+          >
+            <Credentials certificates={data.certificates} />
+          </About>
 
           <InstaFeed profile={data.profile} />
         </main>
@@ -292,23 +244,8 @@ export default function App() {
         <Footer profile={data.profile} onOpenConsole={() => setConsoleOpen(true)} onOpenLegal={openLegal} />
       </div>
 
-      {logoLanded && <MobileTabBar galleryCat={galleryCat} onNavigate={navigate} />}
+      {logoLanded && <MobileTabBar onNavigate={navigate} />}
 
-      <AnimatePresence>
-        {galleryCat && (
-          <CategoryGallery
-            key={galleryCat}
-            categoryId={galleryCat}
-            categories={data.categories}
-            projects={data.projects}
-            origin={galleryOrigin}
-            onClose={() => setGalleryCat(null)}
-            onOpenProject={(p) => setLightbox(p)}
-          />
-        )}
-      </AnimatePresence>
-
-      {lightbox && <Lightbox project={lightbox} onClose={() => setLightbox(null)} />}
 
       {legal && <LegalDialog page={legal} onClose={closeLegal} onSwitch={openLegal} />}
       <ConsentBar onOpenLegal={openLegal} />

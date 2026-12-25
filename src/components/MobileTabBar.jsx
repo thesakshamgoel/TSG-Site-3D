@@ -1,19 +1,18 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
+import { asset } from '../data/asset'
 import './MobileTabBar.css'
 
 /**
- * Phone navigation: a floating dock with the five places worth jumping to.
- * A gold pill slides to the section you are in, a hairline along the top
- * fills with page progress, and the dock tucks away while you scroll down
- * (more screen for the work) and returns the moment you scroll up.
- * Everything moves with transform only, so it never costs a scroll frame.
+ * Phone navigation: his mark goes home, four words go to the sections, and a
+ * gold plate slides under the one on screen. It tucks away while you scroll
+ * down and returns the moment you scroll up. Transform only.
  */
 const TABS = [
-  { id: 'top', label: 'Home', icon: HomeIcon },
-  { id: 'reelwall', label: 'Reel', icon: ReelIcon },
-  { id: 'grade', label: 'Grade', icon: WheelIcon },
-  { id: 'work', label: 'Work', icon: GridIcon },
-  { id: 'about', label: 'About', icon: UserIcon },
+  { id: 'top', label: 'Home' },
+  { id: 'reels', label: 'Reels' },
+  { id: 'about', label: 'About' },
+  { id: 'credentials', label: 'Awards' },
+  { id: 'contact', label: 'Contact' },
 ]
 
 function layoutTop(el) {
@@ -24,17 +23,11 @@ function layoutTop(el) {
   return y + (parseFloat(el.dataset?.railOffset) || 0) * window.innerHeight
 }
 
-export default function MobileTabBar({ galleryCat, onNavigate }) {
+export default function MobileTabBar({ onNavigate }) {
   const [active, setActive] = useState(0)
   const [hidden, setHidden] = useState(false)
-  const progRef = useRef(null)
 
   useEffect(() => {
-    if (galleryCat === 'film' || galleryCat === 'graphics') {
-      setActive(3) // a reel is open: you are inside Work
-      setHidden(false)
-      return
-    }
     let raf = null
     let lastY = window.scrollY
     const update = () => {
@@ -58,7 +51,6 @@ export default function MobileTabBar({ galleryCat, onNavigate }) {
         setHidden(dy > 0 && y > vh * 0.6 && y < max - 40)
         lastY = y
       }
-      if (progRef.current) progRef.current.style.transform = `scaleX(${(y / max).toFixed(4)})`
     }
     const onScroll = () => { if (raf == null) raf = requestAnimationFrame(update) }
     update()
@@ -74,7 +66,7 @@ export default function MobileTabBar({ galleryCat, onNavigate }) {
       ro?.disconnect()
       if (raf) cancelAnimationFrame(raf)
     }
-  }, [galleryCat])
+  }, [])
 
   const go = (i) => {
     setActive(i)
@@ -84,74 +76,18 @@ export default function MobileTabBar({ galleryCat, onNavigate }) {
   }
 
   return (
-    <nav className={`mtab ${hidden ? 'is-hidden' : ''}`} aria-label="Primary" style={{ '--n': TABS.length, '--i': active }}>
-      <span className="mtab__prog" aria-hidden="true"><span ref={progRef} /></span>
-      <span className="mtab__pill" aria-hidden="true" />
-      {TABS.map((t, i) => {
-        const Icon = t.icon
-        return (
-          <button
-            key={t.id}
-            type="button"
-            className={`mtab__btn ${active === i ? 'is-active' : ''}`}
-            onClick={() => go(i)}
-            aria-current={active === i ? 'page' : undefined}
-          >
-            <span className="mtab__icon"><Icon /></span>
-            <span className="mtab__label">{t.label}</span>
+    <nav className={`mtab ${hidden ? 'is-hidden' : ''} ${active ? '' : 'is-home'}`} aria-label="Primary" style={{ '--i': Math.max(0, active - 1) }}>
+      <button type="button" className="mtab__home" onClick={() => go(0)} aria-label="Home" aria-current={active ? undefined : 'page'}>
+        <img src={asset('/logo.svg')} alt="" width="34" height="34" />
+      </button>
+      <div className="mtab__row">
+        <span className="mtab__plate" aria-hidden="true" />
+        {TABS.slice(1).map((t, k) => (
+          <button key={t.id} type="button" className={active === k + 1 ? 'is-active' : ''} onClick={() => go(k + 1)} aria-current={active === k + 1 ? 'page' : undefined}>
+            {t.label}
           </button>
-        )
-      })}
+        ))}
+      </div>
     </nav>
-  )
-}
-
-/* ── icons (stroke, inherit currentColor) ─────────────────────────────────── */
-const svg = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round', strokeLinejoin: 'round' }
-function HomeIcon() {
-  return (
-    <svg {...svg}>
-      <path d="M3 10.5 12 3l9 7.5" />
-      <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5" />
-    </svg>
-  )
-}
-function ReelIcon() {
-  return (
-    <svg {...svg}>
-      <circle cx="12" cy="12" r="9" />
-      <circle cx="12" cy="12" r="1.6" />
-      <circle cx="12" cy="7" r="1.6" />
-      <circle cx="12" cy="17" r="1.6" />
-      <circle cx="7" cy="12" r="1.6" />
-      <circle cx="17" cy="12" r="1.6" />
-    </svg>
-  )
-}
-function WheelIcon() {
-  return (
-    <svg {...svg}>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 3v18M3 12h18" opacity="0.45" />
-      <circle cx="15.5" cy="8.5" r="2" fill="currentColor" stroke="none" />
-    </svg>
-  )
-}
-function GridIcon() {
-  return (
-    <svg {...svg}>
-      <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
-      <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
-      <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
-      <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
-    </svg>
-  )
-}
-function UserIcon() {
-  return (
-    <svg {...svg}>
-      <circle cx="12" cy="8" r="4" />
-      <path d="M4 21c0-4 3.5-6 8-6s8 2 8 6" />
-    </svg>
   )
 }

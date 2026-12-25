@@ -1,0 +1,390 @@
+/* The slate: a solid clapperboard. --u is 1% of its width, so every part scales together. Light comes from the top left. */
+.shut {
+  --w: clamp(300px, min(92vw, 74svh), 760px);
+  --u: calc(var(--w) / 100);
+  --h: calc(var(--u) * 10.5);
+  --d: calc(var(--u) * 7);
+  --sy: calc(50svh - var(--u) * 20);
+  --iv: #ece5d6;
+  --ink: #1b1714;
+  --s: calc(var(--u) * 6.4);
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  pointer-events: none;
+  visibility: hidden;
+  overflow: hidden;
+  perspective: 1700px;
+  perspective-origin: 50% var(--sy);
+  contain: strict;
+}
+/* once warm it stays painted, parked off screen, so it never has to be drawn on the frame it starts to move */
+.shut.warm {
+  visibility: visible;
+}
+.probe {
+  position: absolute;
+  width: var(--w);
+  height: 0;
+  visibility: hidden;
+}
+.blade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: #15110e;
+  will-change: transform;
+}
+.bt {
+  top: 0;
+  height: var(--sy);
+  transform: translateY(-101%);
+  box-shadow: inset 0 -1px rgba(233, 184, 114, 0.3);
+}
+.bb {
+  top: var(--sy);
+  bottom: 0;
+  transform: translateY(101%);
+  box-shadow: inset 0 1px rgba(233, 184, 114, 0.3);
+}
+.rig,
+.rig * {
+  box-sizing: border-box;
+}
+.rig,
+.half,
+.box {
+  transform-style: preserve-3d;
+}
+.rig {
+  position: absolute;
+  left: calc(50% - var(--w) / 2);
+  top: var(--sy);
+  width: var(--w);
+  height: 0;
+  transform: translateY(110svh);
+  will-change: transform;
+}
+.half {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  will-change: transform;
+}
+.box {
+  position: absolute;
+  left: 0;
+  width: 100%;
+}
+.box > i {
+  position: absolute;
+  display: block;
+}
+.box > .f {
+  inset: 0;
+}
+.box > .tp {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: var(--d);
+  transform-origin: 50% 0;
+  transform: rotateX(-90deg);
+}
+.box > .bo {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--d);
+  transform-origin: 50% 100%;
+  transform: rotateX(90deg);
+}
+.box > .ri {
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: var(--d);
+  transform-origin: 100% 50%;
+  transform: rotateY(-90deg);
+}
+.box > .le {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--d);
+  transform-origin: 0 50%;
+  transform: rotateY(90deg);
+}
+/* sticks: lacquered stripes that meet in a chevron, and carry on over the top edge */
+.stick {
+  top: calc(var(--h) * -1);
+  height: var(--h);
+  transform-origin: calc(var(--u) * 5) 100%;
+  transform: rotate(-17deg);
+  will-change: transform;
+}
+.bar {
+  top: 0;
+  height: var(--h);
+}
+.stick > .f,
+.bar > .f {
+  box-shadow:
+    inset 0 calc(var(--u) * 0.35) rgba(255, 255, 255, 0.5),
+    inset 0 calc(var(--u) * -0.9) rgba(20, 10, 4, 0.3),
+    inset calc(var(--u) * -0.35) 0 rgba(20, 10, 4, 0.25);
+}
+.stick > .f {
+  background: repeating-linear-gradient(125deg, var(--iv) 0 var(--s), var(--ink) var(--s) calc(var(--s) * 2));
+}
+.bar > .f {
+  background: repeating-linear-gradient(55deg, var(--iv) 0 var(--s), var(--ink) var(--s) calc(var(--s) * 2));
+}
+.stick > .tp,
+.bar > .tp {
+  --p: calc(var(--s) * 1.2208);
+  background: repeating-linear-gradient(
+    90deg,
+    #fffaf0 calc(0px - var(--o)) calc(var(--p) - var(--o)),
+    #3a322b calc(var(--p) - var(--o)) calc(var(--p) * 2 - var(--o))
+  );
+}
+.stick > .tp {
+  --o: 0px;
+}
+.bar > .tp {
+  --o: calc(var(--h) * 0.7002);
+}
+.stick > .ri,
+.bar > .ri,
+.stick > .le,
+.bar > .le {
+  background: #8a6238;
+  box-shadow: inset 0 0 0 calc(var(--u) * 0.3) #5d3f22;
+}
+.stick > .bo {
+  background: #4b301a;
+}
+/* board: a routed frame round a matte slate face */
+.slab {
+  top: var(--h);
+  height: calc(var(--u) * 58);
+}
+.slab > .f {
+  background: #3a3029;
+  box-shadow:
+    inset 0 calc(var(--u) * 0.3) #6b5a4b,
+    inset calc(var(--u) * 0.3) 0 #54463a,
+    inset 0 calc(var(--u) * -0.4) #221b16,
+    inset calc(var(--u) * -0.3) 0 #2a221c;
+}
+.slab > .ri {
+  background: #2a211b;
+}
+.slab > .le {
+  background: #4b3d32;
+}
+.slab > .bo {
+  background: #1a1410;
+}
+.slab > .tp {
+  background: #5a4a3d;
+}
+.cast {
+  position: absolute;
+  left: calc(var(--u) * 2.4);
+  top: calc(var(--u) * 3);
+  width: 100%;
+  height: calc(var(--u) * 68.5);
+  background: #0a0706;
+  transform: translateZ(calc(var(--d) * -1.1));
+}
+.face {
+  position: absolute;
+  inset: calc(var(--u) * 2.6);
+  background: #1d1a18;
+  box-shadow:
+    inset 0 calc(var(--u) * 0.45) #0c0a09,
+    inset calc(var(--u) * 0.35) 0 #100e0c,
+    0 1px #5f5043;
+  color: var(--iv);
+  display: grid;
+  grid-template-rows: 1fr 1.45fr 1.7fr 1fr;
+  transform: translateZ(0.5px);
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+.face::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.13;
+  background: url(/media/img/slate-dust.webp) 0 0/100% 100%;
+}
+.rw {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  border-bottom: max(1px, calc(var(--u) * 0.22)) solid rgba(236, 229, 214, 0.42);
+}
+.rw:last-child {
+  border: 0;
+}
+.rw > div {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 calc(var(--u) * 2.4);
+}
+.rw > div + div {
+  border-left: max(1px, calc(var(--u) * 0.22)) solid rgba(236, 229, 214, 0.42);
+}
+.rw span {
+  font:
+    400 max(10.5px, calc(var(--u) * 1.75)) / 1.25 'Slate Mono',
+    monospace;
+  color: #b9b1a2;
+}
+.rw b {
+  font:
+    400 calc(var(--u) * 3.3) / 1.25 'Slate Mono',
+    monospace;
+  white-space: nowrap;
+}
+.rw .big {
+  font-size: calc(var(--u) * 6.4);
+  line-height: 1.1;
+}
+.rw strong {
+  font-family: 'Slate Serif', Georgia, serif;
+  font-weight: 500;
+  font-size: calc(var(--u) * 8.6);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.rw .w2 {
+  flex: 1.9;
+}
+.rw .tcw {
+  flex: 1.35;
+  background: #080605;
+}
+.rw .tc {
+  font-size: calc(var(--u) * 5);
+  line-height: 1;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+.hit .tc {
+  color: #fff6e4;
+}
+.rw .chips {
+  flex-direction: row;
+  padding: 0;
+  justify-content: stretch;
+}
+.chips u {
+  flex: 1;
+  text-decoration: none;
+}
+/* steel hinge plate, pivot bolt and screws */
+.hinge {
+  position: absolute;
+  left: 0;
+  top: calc(var(--h) * -1);
+  width: calc(var(--u) * 13);
+  height: calc(var(--h) * 2);
+  transform: translateZ(calc(var(--u) * 0.7));
+}
+.hinge svg,
+.screws svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.screws {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(1px);
+}
+/* arriving on a page: the slate is already closed, then it opens */
+.in .shut {
+  visibility: visible;
+}
+.in .bt,
+.in .bb {
+  transform: none;
+}
+.in .rig {
+  transform: rotateX(-11deg);
+}
+.in .stick {
+  transform: none;
+}
+@media (max-width: 600px) {
+  .shut {
+    --sy: calc(50svh - var(--u) * 36);
+  }
+  .slab {
+    height: calc(var(--u) * 92);
+  }
+  .cast {
+    height: calc(var(--u) * 102.5);
+  }
+  .rw b {
+    font-size: calc(var(--u) * 4);
+  }
+  .rw .big {
+    font-size: calc(var(--u) * 8.5);
+  }
+  .rw strong {
+    font-family: 'Slate Serif', Georgia, serif;
+    font-size: calc(var(--u) * 10.4);
+  }
+  .rw .tc {
+    font-size: calc(var(--u) * 5.6);
+  }
+  .rw .tcw {
+    flex: 1.7;
+  }
+}
+@media (max-height: 480px) {
+  .shut {
+    --w: clamp(300px, min(92vw, 92svh), 760px);
+    --sy: calc(50svh - var(--u) * 9);
+  }
+  .face {
+    grid-template-rows: 1fr 1.3fr;
+  }
+  .rw:first-child,
+  .rw:last-child {
+    display: none;
+  }
+  .slab {
+    height: calc(var(--u) * 42);
+  }
+  .cast {
+    height: calc(var(--u) * 52.5);
+  }
+}
+
+/* Priming: the whole board in its closed pose, too faint to see, so the browser draws every part before it has to move. */
+.shut.prime {
+  opacity: 0.004;
+}
+.prime .bt,
+.prime .bb {
+  transform: none;
+}
+.prime .rig {
+  transform: rotateX(-11deg);
+}
+/* A hair under solid: anything behind a solid layer is left undrawn, and the new page has to be ready when this opens. */
+.in .shut {
+  opacity: 0.999;
+}

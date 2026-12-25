@@ -1,0 +1,658 @@
+/* The six cards on the home page. Everything is scoped to .rh. */
+.rh {
+  --bg: #050506;
+  --card: #0e0d0f;
+  --dim: #b7b5ae;
+  --rule: rgba(255, 255, 255, 0.12);
+  --base: #24130a;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  z-index: 3;
+  line-height: normal;
+  letter-spacing: normal;
+  font-family: var(--font-display);
+  .mono {
+    font: 400 0.85rem/1.5 var(--font-mono);
+  }
+  h2 {
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  a {
+    color: inherit;
+  }
+  .tun {
+    display: contents;
+  }
+  .sky {
+    position: absolute;
+    inset: 0;
+    perspective: 900px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .flies {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+  }
+  .fly {
+    --w: 24vw;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--w);
+    aspect-ratio: 16/9;
+    margin: calc(var(--w) * -0.28) 0 0 calc(var(--w) * -0.5);
+    border-radius: 8px;
+    overflow: hidden;
+    visibility: hidden;
+    will-change: transform, opacity;
+  }
+  .fly.m {
+    --w: 32vw;
+  }
+  .fly.l {
+    --w: 42vw;
+  }
+  .fly img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .fly.prop {
+    --w: clamp(80px, 9vw, 150px);
+    aspect-ratio: 1;
+    overflow: visible;
+  }
+  .prop svg {
+    display: block;
+    overflow: visible;
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 1.4;
+    animation: prop-turn var(--turn) linear infinite;
+  }
+  @keyframes prop-turn {
+    to {
+      transform: rotateY(360deg) rotateZ(90deg);
+    }
+  }
+  .stage {
+    height: 410svh;
+  }
+  .room {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    padding-top: 44px;
+    overflow: hidden;
+    perspective: 1200px;
+    display: grid;
+    place-items: center;
+  }
+  .nums {
+    --size: clamp(2.6rem, 6.6vw, 7.4rem);
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+  }
+  .nums p {
+    position: absolute;
+    left: 50%;
+    top: calc(50% - var(--size) * 0.36);
+    display: flex;
+    align-items: baseline;
+    gap: 0.25em;
+    margin: 0;
+    white-space: nowrap;
+    font-size: calc(var(--size) * 2);
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+    /* the cut of the letters drawn for this size, so the thin strokes hold */
+    font-optical-sizing: none;
+    font-variation-settings: 'opsz' 60;
+    text-shadow: 0 0.04em 0.3em rgba(5, 5, 6, 0.8);
+    visibility: hidden;
+    will-change: transform, opacity;
+  }
+  .nums p + p {
+    top: calc(50% + var(--size) * 0.56);
+    font-size: calc(var(--size) * 1.04);
+    letter-spacing: -0.03em;
+  }
+  .nums b {
+    font-weight: 400;
+    color: var(--gold);
+  }
+  .nums span {
+    display: inline-block;
+    min-width: 2ch;
+    text-align: right;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .nums em {
+    font-style: normal;
+    font-weight: 400;
+    color: var(--text);
+  }
+  h2 b {
+    font-weight: 500;
+    color: var(--gold);
+  }
+  .cards {
+    --gap: 14px;
+    --H: clamp(360px, 100svh - 346px, 600px);
+    width: min(1328px, 100vw - 48px, var(--H) * 3.1);
+    transform-style: preserve-3d;
+  }
+  h2 {
+    font-size: 1.65rem;
+    line-height: 1.25;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, calc((var(--H) - var(--gap)) / 2)) 132px;
+    gap: var(--gap);
+    transform-style: preserve-3d;
+  }
+  /* every card is built the same way: full picture, icon and name over its foot, and the tool of that craft along the bottom edge */
+  .card {
+    --r: 24px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--card);
+    border-radius: 14px;
+    container-type: inline-size;
+    will-change: transform;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    border-radius: inherit;
+    border: 1px solid var(--rule);
+    pointer-events: none;
+    transition: border-color 0.4s;
+  }
+  .card.live::after,
+  .card:hover::after {
+    border-color: var(--gold);
+  }
+  .di {
+    grid-area: 1/1/3/3;
+  }
+  .al {
+    grid-column: 1/-1;
+  }
+  .pic {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    background: #000;
+  }
+  .pic > * {
+    translate: var(--mx, 0) var(--my, 0);
+  }
+  .pic::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: linear-gradient(transparent 38%, rgba(14, 13, 15, 0.9) 74%, var(--card) 94%);
+  }
+  .pic > img,
+  .pic .s,
+  .pic .s img,
+  .pic video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .rail {
+    position: relative;
+    height: var(--r);
+    flex: none;
+    overflow: hidden;
+    background: #000;
+  }
+  .rail > img,
+  .rail > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+  }
+  .cap {
+    position: absolute;
+    z-index: 5;
+    left: 0;
+    right: 0;
+    bottom: var(--r);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 14px 12px;
+  }
+  .ic {
+    flex: none;
+    width: 12cqi;
+    height: 12cqi;
+    fill: var(--gold);
+    overflow: visible;
+  }
+  .ic .d {
+    opacity: 0.42;
+  }
+  .ic .c {
+    stroke: var(--card);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+  }
+  .ic .o {
+    fill: none;
+    stroke: var(--card);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+  .ic .m {
+    transition: transform 0.6s var(--ease);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .cap strong {
+    font-weight: 600;
+    font-size: min(9.1cqi, 2rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    transition: color 0.4s;
+  }
+  .card.live strong,
+  .card:hover strong {
+    color: var(--gold);
+  }
+  .sub {
+    color: #d3d0c8;
+    font-size: 1.05rem;
+    line-height: 1.35;
+  }
+  /* DI: the frame wipes, and its own waveform sits beside the name and wipes with it */
+  .di {
+    --r: 0px;
+    touch-action: pan-y;
+  }
+  .di .pic {
+    margin-bottom: 34px;
+    overflow: visible;
+  }
+  .di .pic::after {
+    background: linear-gradient(transparent 52%, rgba(14, 13, 15, 0.88) 84%, var(--card) 99%);
+  }
+  .di .cap {
+    padding: 0 24px 22px;
+    gap: 0 18px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    justify-items: start;
+  }
+  .di .ic {
+    width: 78px;
+    height: 78px;
+    grid-row: 1/3;
+  }
+  .di strong {
+    font-size: 3.5rem;
+    line-height: 1;
+    align-self: end;
+  }
+  .di .sub {
+    padding-top: 4px;
+  }
+  .di .rail {
+    position: absolute;
+    z-index: 6;
+    right: 22px;
+    bottom: 22px;
+    width: min(250px, 100cqi - 384px);
+    height: 82px;
+    border-radius: 6px;
+  }
+  .ln {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: var(--r);
+    pointer-events: none;
+  }
+  .di .ln {
+    top: 0;
+    bottom: 122px;
+    height: auto;
+    z-index: 4;
+  }
+  .ln::before {
+    content: '';
+    position: absolute;
+    left: -1px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--text);
+  }
+  .tag {
+    font-style: normal;
+    position: absolute;
+    z-index: 4;
+    top: 16px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: rgba(5, 5, 6, 0.8);
+    transition: opacity 0.3s;
+  }
+  .lg {
+    left: 16px;
+  }
+  .gr {
+    right: 16px;
+  }
+  .ed .rail {
+    display: flex;
+    gap: 2px;
+  }
+  .ed .rail div {
+    position: relative;
+    overflow: hidden;
+    opacity: 0.6;
+    transition: opacity 0.3s;
+  }
+  .ed .rail .on {
+    opacity: 1;
+  }
+  .ed .rail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .world {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1600px;
+    height: 900px;
+    transform-origin: 0 0;
+    background: #141317 radial-gradient(circle, rgba(255, 255, 255, 0.13) 1px, transparent 1.4px) 0 0/40px 40px;
+    box-shadow: 0 0 0 2000px #141317;
+  }
+  .world img {
+    position: absolute;
+    object-fit: cover;
+  }
+  .sel {
+    position: absolute;
+    left: 0;
+    top: 0;
+    border: 3px solid var(--gold);
+  }
+  .sel u {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    margin: -9px;
+    background: #141317;
+    border: 3px solid var(--gold);
+  }
+  .gf .rail {
+    display: flex;
+  }
+  .gf .rail span {
+    flex: 1;
+    transition: background-color 0.7s var(--ease);
+  }
+  .k {
+    position: absolute;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    margin: -5px;
+    transform: rotate(45deg);
+    background: var(--gold);
+  }
+  /* All Works: the strip runs the full width, the name sits on its solid end */
+  .al {
+    --r: 0px;
+    flex-direction: row;
+  }
+  .al .cap {
+    position: relative;
+    flex: none;
+    width: 350px;
+    padding: 0 0 0 24px;
+    gap: 0 16px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-content: center;
+  }
+  .al .ic {
+    width: 58px;
+    height: 58px;
+    grid-row: 1/3;
+  }
+  .al strong {
+    font-size: 2rem;
+    align-self: end;
+  }
+  .strip {
+    flex: 1;
+    min-width: 0;
+    background: var(--base);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 6px 0;
+  }
+  .holes {
+    fill: #050506;
+    display: block;
+    flex: none;
+  }
+  .win {
+    height: 96px;
+    overflow: hidden;
+  }
+  .roll {
+    display: flex;
+    gap: 6px;
+    height: 100%;
+    width: max-content;
+  }
+  .roll img {
+    height: 100%;
+    width: auto;
+    border-radius: 2px;
+  }
+  /* the icons move a little when their card is active */
+  .gf.live .m {
+    transform: rotate(-14deg);
+  }
+  .mo.live .m1 {
+    transform: translateX(-4px);
+  }
+  .mo.live .m2 {
+    transform: translateX(-2px);
+  }
+  .al.live .m {
+    transform: translate(-2px, -3px);
+  }
+  @media (max-width: 900px), (max-height: 640px) {
+    .stage {
+      height: auto;
+    }
+    .room {
+      position: static;
+      height: auto;
+      display: block;
+      padding: 0 0 20px;
+      overflow: visible; /* a clipping parent would stop the numbers from pinning */
+    }
+    .tun {
+      display: block;
+      width: 100%;
+      height: 340svh;
+    }
+    .sky {
+      position: sticky;
+      width: 100%;
+      inset: auto;
+      top: 0;
+      height: 100svh;
+    }
+    .fly {
+      --w: 40vw;
+    }
+    .fly.m {
+      --w: 50vw;
+    }
+    .fly.l {
+      --w: 60vw;
+    }
+    .nums {
+      --size: clamp(1.9rem, min(11.4vw, 15svh), 5rem);
+    }
+    .cards {
+      --gap: 12px;
+      width: calc(100vw - 28px);
+      margin: 0 14px;
+    }
+    h2 {
+      font-size: 1.4rem;
+    }
+    .grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto;
+    }
+    .di {
+      grid-area: auto/1/auto/-1;
+    }
+    .pic {
+      flex: none;
+      aspect-ratio: 1/1.12;
+    }
+    .cap {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 0 12px 10px;
+    }
+    .ic {
+      width: 40px;
+      height: 40px;
+    }
+    .cap strong {
+      font-size: min(10.4cqi, 1.9rem);
+    }
+    .di {
+      --r: 44px;
+    }
+    .di .pic {
+      aspect-ratio: 4/3.3;
+      margin: 0;
+    }
+    .di .rail {
+      position: relative;
+      inset: auto;
+      width: auto;
+      height: 44px;
+      border-radius: 0;
+      z-index: 3;
+    }
+    .di .cap {
+      padding: 0 16px 14px;
+      gap: 0 14px;
+    }
+    .di .ln {
+      bottom: 138px;
+    }
+    .di .ic {
+      width: 62px;
+      height: 62px;
+    }
+    .di strong {
+      font-size: 2.8rem;
+    }
+    .al {
+      flex-direction: column;
+    }
+    .al .cap {
+      width: auto;
+      padding: 14px 16px 12px;
+      gap: 0 14px;
+      align-items: start;
+    }
+    .al .ic {
+      width: 50px;
+      height: 50px;
+    }
+    .al strong {
+      font-size: 1.8rem;
+    }
+    .strip {
+      flex: none;
+      height: 118px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tun {
+      height: auto;
+    }
+    .sky {
+      position: static;
+      height: auto;
+    }
+    .flies {
+      display: none;
+    }
+    .stage {
+      height: auto;
+    }
+    .room {
+      position: static;
+      height: auto;
+      display: block;
+      padding: 70px 0 40px;
+    }
+    .nums {
+      position: static;
+      padding: 60px 0;
+    }
+    .nums p {
+      position: static;
+      flex-direction: row;
+      justify-content: center;
+      gap: 0.25em;
+      font-size: clamp(2.2rem, 7vw, 6rem);
+      line-height: 1.25;
+      visibility: visible;
+    }
+    .nums p + p {
+      font-size: clamp(1.4rem, 3.8vw, 3.2rem);
+    }
+    .cards {
+      margin: auto;
+    }
+  }
+}

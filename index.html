@@ -16,10 +16,16 @@
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
     <meta name="description" content="Saksham Goel is a cinematographer, colorist and graphic designer. Film production, post production and DI, and graphic design." />
-    <title>Saksham Goel | Cinematographer, Colorist &amp; Designer</title>
+    <title>TSG STUDIO | FILM SOLUTIONS</title>
     <link rel="canonical" href="%VITE_SITE_URL%" />
     <meta name="robots" content="index, follow" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <!-- coming back from a reel through the slate: start with it closed -->
+    <script>
+      window.START = location.hash
+      if (START === '#in') document.documentElement.classList.add('in')
+    </script>
 
     <!-- Installable app (PWA): manifest, theme, and platform app metadata -->
     <link rel="manifest" href="/manifest.webmanifest" />
@@ -33,15 +39,15 @@
 
     <!-- Social preview -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Saksham Goel" />
-    <meta property="og:title" content="Saksham Goel | Cinematographer, Colorist &amp; Designer" />
+    <meta property="og:site_name" content="TSG STUDIO | FILM SOLUTIONS" />
+    <meta property="og:title" content="TSG STUDIO | FILM SOLUTIONS" />
     <meta property="og:description" content="Film production, post production and DI, and graphic design." />
     <meta property="og:url" content="%VITE_SITE_URL%" />
     <meta property="og:image" content="%VITE_SITE_URL%og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Saksham Goel | Cinematographer, Colorist &amp; Designer" />
+    <meta name="twitter:title" content="TSG STUDIO | FILM SOLUTIONS" />
     <meta name="twitter:description" content="Film production, post production and DI, and graphic design." />
     <meta name="twitter:image" content="%VITE_SITE_URL%og-image.jpg" />
 
@@ -58,7 +64,7 @@
       }
     </script>
   </head>
-  <body>
+  <body data-slate="Home">
     <div id="root">
       <!-- Fallback shown until the app mounts. If the bundle fails to load
            (server/host down, offline), this stays visible so visitors get a
@@ -91,6 +97,6 @@
         }, 8000)
       })
     </script>
-    <script type="module" src="/src/main.jsx"></script>
+    <script type="module" src="/src/entry.js"></script>
   </body>
 </html>

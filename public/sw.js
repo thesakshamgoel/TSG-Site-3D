@@ -3,7 +3,8 @@
  * an app and resilient offline, without ever serving stale content.
  *
  * Strategy:
- *  • Navigations (HTML): network-first, fall back to the cached shell offline.
+ *  • Navigations (HTML): network-first, fall back to that page's own
+ *    cached copy offline, or the home shell if it was never opened.
  *    → always fresh when online; still opens when the network is gone.
  *  • Hashed build assets (/assets/*): cache-first (content-hashed URLs, so a
  *    new deploy = new URLs and the cache can't go stale).
@@ -13,7 +14,7 @@
  *    The cached copy is only the offline fallback.
  *  • Everything cross-origin (YouTube, Firebase, fonts CDN): left to the network.
  */
-const VERSION = 'sg-v3' // bump to force every device to drop its old cache
+const VERSION = 'sg-v4' // bump to force every device to drop its old cache
 const SHELL = `${VERSION}-shell`
 const ASSETS = `${VERSION}-assets`
 const BASE = new URL('./', self.location).pathname
@@ -52,11 +53,12 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((res) => {
+          if (!res.ok) return res
           const copy = res.clone()
-          caches.open(SHELL).then((c) => c.put(BASE, copy)).catch(() => {})
+          caches.open(SHELL).then((c) => c.put(url.pathname, copy)).catch(() => {})
           return res
         })
-        .catch(() => caches.match(BASE).then((r) => r || caches.match(BASE + 'index.html')))
+        .catch(async () => (await caches.match(url.pathname)) || (await caches.match(BASE)) || caches.match(BASE + 'index.html'))
     )
     return
   }
